@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Okey Skor Takip - 3 Kişilik</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        /* CSS stilleri aynen korundu */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary-color: #7209b7;
+            --accent-color: #f72585;
+            --success-color: #4cc9f0;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --player1-color: #4361ee;
+            --player2-color: #f72585;
+            --player3-color: #06d6a0;
+            --card-bg: #ffffff;
+            --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            --gradient-primary: linear-gradient(135deg, #4361ee 0%, #3a56d4 100%);
+            --gradient-secondary: linear-gradient(135deg, #7209b7 0%, #560bad 100%);
+            --gradient-accent: linear-gradient(135deg, #f72585 0%, #b5179e 100%);
+            --gradient-success: linear-gradient(135deg, #06d6a0 0%, #118ab2 100%);
+            --border-radius: 10px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            padding: 10px;
+            min-height: 100vh;
+            max-width: 100%;
+            margin: 0 auto;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        .container {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            padding-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+        }
+        
+        header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 15px 10px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            letter-spacing: -0.3px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            padding: 0 5px;
+        }
+        
+        header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            max-width: 100%;
+            margin: 0 auto;
+            font-weight: 300;
+            padding: 0 8px;
+        }
+        
+        h2 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--light-color);
+            padding-bottom: 6px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+        
+        .section {
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .player-setup {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin: 10px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .player-input {
+            flex: 1;
+            min-width: 100%;
+        }
+        
+        .player-input label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+        
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e1e5eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: var(--transition);
+            background-color: #f8f9fa;
+            font-weight: 500;
+        }
+        
+        input[type="text"]:focus, input[type="number"]:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        button {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex: 1;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #4cc9f0 0%, #3a86ff 100%);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--gradient-accent);
+            color: white;
+        }
+        
+        .btn-round {
+            background: linear-gradient(135deg, #ff9e00 0%, #ff7b00 100%);
+            color: white;
+            max-width: 200px;
+            margin: 0 auto;
+        }
+        
+        .game-controls {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin: 10px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .score-inputs {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .score-inputs {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .options {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .option-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .option-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+        
+        .option-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 6px;
+        }
+        
+        .option-btn {
+            padding: 8px 10px;
+            background-color: #f1f3f9;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            font-weight: 500;
+            text-align: center;
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .option-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .option-btn.penalty {
+            background-color: #f1f3f9;
+            color: #333;
+        }
+        
+        .option-btn.penalty.active {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+        
+        .toggle-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0 15px 0;
+            gap: 10px;
+        }
+        
+        .toggle-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+        
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .toggle-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .scores-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 10px;
+        }
+        
+        @media (min-width: 1024px) {
+            .scores-section {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+        
+        .player-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .player-score, .player-duser {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        .player-1 .player-score, .player-1 .player-duser {
+            border-top: 3px solid var(--player1-color);
+        }
+        
+        .player-2 .player-score, .player-2 .player-duser {
+            border-top: 3px solid var(--player2-color);
+        }
+        
+        .player-3 .player-score, .player-3 .player-duser {
+            border-top: 3px solid var(--player3-color);
+        }
+        
+        .score-header, .duser-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .player-name {
+            font-size: 1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex: 1;
+            min-width: 60%;
+        }
+        
+        .player-1 .player-name {
+            color: var(--player1-color);
+        }
+        
+        .player-2 .player-name {
+            color: var(--player2-color);
+        }
+        
+        .player-3 .player-name {
+            color: var(--player3-color);
+        }
+        
+        .total-score, .total-duser {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            flex-shrink: 0;
+            text-align: right;
+            min-width: 40%;
+        }
+        
+        .net-score {
+            font-size: 1.1rem;
+            color: var(--success-color);
+            font-weight: 700;
+            margin-top: 10px;
+            text-align: center;
+            padding: 10px 12px;
+            background: linear-gradient(135deg, rgba(76, 201, 240, 0.15) 0%, rgba(58, 134, 255, 0.15) 100%);
+            border-radius: 8px;
+            border: 1px solid rgba(76, 201, 240, 0.3);
+            display: block;
+        }
+        
+        .score-table, .duser-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 12px;
+            table-layout: fixed;
+        }
+        
+        .score-table th, .duser-table th {
+            background-color: #f8f9fa;
+            padding: 8px 3px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-color);
+            border-bottom: 2px solid #e9ecef;
+            font-size: 10px;
+            letter-spacing: 0.1px;
+        }
+        
+        .score-table td, .duser-table td {
+            padding: 8px 3px;
+            text-align: center;
+            border-bottom: 1px solid #f1f3f5;
+        }
+        
+        .score-table th:nth-child(1),
+        .score-table td:nth-child(1) {
+            width: 8%;
+        }
+        
+        .score-table th:nth-child(2),
+        .score-table td:nth-child(2) {
+            width: 25%;
+        }
+        
+        .score-table th:nth-child(3),
+        .score-table td:nth-child(3) {
+            width: 15%;
+        }
+        
+        .score-table th:nth-child(4),
+        .score-table td:nth-child(4) {
+            width: 22%;
+        }
+        
+        .score-table th:nth-child(5),
+        .score-table td:nth-child(5) {
+            width: 8%;
+        }
+        
+        .duser-table th:nth-child(1),
+        .duser-table td:nth-child(1) {
+            width: 10%;
+        }
+        
+        .duser-table th:nth-child(2),
+        .duser-table td:nth-child(2) {
+            width: 18%;
+        }
+        
+        .duser-table th:nth-child(3),
+        .duser-table td:nth-child(3) {
+            width: 18%;
+        }
+        
+        .duser-table th:nth-child(4),
+        .duser-table td:nth-child(4) {
+            width: 30%;
+        }
+        
+        .duser-table th:nth-child(5),
+        .duser-table td:nth-child(5) {
+            width: 8%;
+        }
+        
+        .color-badge, .game-badge {
+            display: inline-block;
+            padding: 3px 5px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 700;
+            margin: 1px;
+            white-space: nowrap;
+            min-width: 45px;
+        }
+        
+        .color-colorless {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+        }
+        
+        .color-colored {
+            background: linear-gradient(135deg, #ffd166 0%, #ffb347 100%);
+            color: #333;
+        }
+        
+        .game-normal {
+            background: linear-gradient(135deg, #4cc9f0 0%, #3a86ff 100%);
+            color: white;
+        }
+        
+        .game-okey {
+            background: linear-gradient(135deg, #7209b7 0%, #560bad 100%);
+            color: white;
+        }
+        
+        .game-double {
+            background: linear-gradient(135deg, #f72585 0%, #b5179e 100%);
+            color: white;
+        }
+        
+        .game-okey-double {
+            background: linear-gradient(135deg, #ff9e00 0%, #ff7b00 100%);
+            color: white;
+        }
+        
+        .game-penalty {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+        
+        .game-caught {
+            background: linear-gradient(135deg, #4cc9f0 0%, #3a86ff 100%);
+            color: white;
+        }
+        
+        .game-nofinish {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+        }
+        
+        .differ-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 20px 15px;
+            margin: 10px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .differ-section h2 {
+            color: white;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 15px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+        
+        .differ-section h2::after {
+            display: none;
+        }
+        
+        .difference-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .ranking-info {
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-top: 10px;
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+        }
+        
+        .ranking-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            margin: 4px 0;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+        }
+        
+        .ranking-position {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+        
+        .round-section {
+            display: flex;
+            justify-content: center;
+            margin: 10px;
+        }
+        
+        #roundButton {
+            background: linear-gradient(135deg, #ff9e00 0%, #ff7b00 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(255, 126, 0, 0.3);
+            min-width: 200px;
+        }
+        
+        #roundButton:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 126, 0, 0.4);
+        }
+        
+        .controls-section {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 10px 0;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        #soundToggle {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+            z-index: 1000;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+        
+        .sound-on {
+            background: var(--gradient-primary) !important;
+        }
+        
+        .sound-off {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%) !important;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 8px;
+            }
+            
+            h1 {
+                font-size: 1.3rem;
+            }
+            
+            header {
+                padding: 12px 8px;
+            }
+            
+            header p {
+                font-size: 0.8rem;
+            }
+            
+            .player-setup, .game-controls, .scores-section, .differ-section {
+                margin: 8px;
+                padding: 12px;
+            }
+            
+            .player-score, .player-duser {
+                padding: 12px;
+            }
+            
+            .option-buttons {
+                grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+                gap: 5px;
+            }
+            
+            .option-btn {
+                font-size: 11px;
+                padding: 7px 8px;
+                min-height: 34px;
+            }
+            
+            .player-name {
+                font-size: 0.95rem;
+            }
+            
+            .total-score, .total-duser {
+                font-size: 1.2rem;
+            }
+            
+            .net-score {
+                font-size: 1rem;
+                padding: 8px 10px;
+            }
+            
+            .score-table, .duser-table {
+                font-size: 11px;
+                min-width: 100%;
+            }
+            
+            .score-table th, .duser-table th {
+                padding: 7px 2px;
+                font-size: 9px;
+            }
+            
+            .score-table td, .duser-table td {
+                padding: 7px 2px;
+            }
+            
+            .color-badge, .game-badge {
+                font-size: 8px;
+                padding: 2px 4px;
+                min-width: 40px;
+            }
+            
+            .differ-section {
+                padding: 15px 12px;
+            }
+            
+            .ranking-info {
+                font-size: 1rem;
+                padding: 10px;
+            }
+            
+            #roundButton {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+                min-width: 180px;
+            }
+            
+            button {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+            
+            #soundToggle {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+                bottom: 12px;
+                right: 12px;
+            }
+            
+            .toggle-container {
+                gap: 8px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.2rem;
+            }
+            
+            .ranking-item {
+                font-size: 0.9rem;
+            }
+            
+            .ranking-position {
+                width: 20px;
+                height: 20px;
+                line-height: 20px;
+                font-size: 10px;
+            }
+            
+            .player-name {
+                font-size: 0.9rem;
+            }
+            
+            .option-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            #roundButton {
+                padding: 8px 14px;
+                font-size: 0.85rem;
+                min-width: 160px;
+            }
+            
+            #soundToggle {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+                bottom: 10px;
+                right: 10px;
+            }
+            
+            .score-table, .duser-table {
+                font-size: 10px;
+                min-width: 100%;
+            }
+            
+            .score-table th, .duser-table th {
+                font-size: 8px;
+                padding: 6px 2px;
+            }
+            
+            .score-table td, .duser-table td {
+                padding: 6px 2px;
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 20px;
+            color: #adb5bd;
+            font-style: italic;
+            font-size: 0.85rem;
+        }
+        
+        .delete-btn {
+            padding: 2px 4px;
+            font-size: 9px;
+            border-radius: 4px;
+            background-color: #f8f9fa;
+            color: var(--accent-color);
+            border: 1px solid #e9ecef;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .delete-btn:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        @media (hover: none) {
+            button:hover, .option-btn:hover, .delete-btn:hover {
+                transform: none;
+            }
+            
+            button:active, .option-btn:active, .delete-btn:active {
+                transform: scale(0.98);
+            }
+        }
+        
+        input:focus, button:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.3) !important;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 2px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <button id="soundToggle" class="sound-on" aria-label="Ses aç/kapa">
+        <i class="fas fa-volume-up"></i>
+    </button>
+    
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-dice"></i> Okey Skor Takip - 3 Kişilik</h1>
+            <p>Üç oyuncu için profesyonel skor hesaplama ve takip sistemi</p>
+        </header>
+        
+        <!-- Oyuncu ayarlama bölümü -->
+        <div id="playerSetup" class="player-setup fade-in">
+            <h2>Oyuncu Bilgileri</h2>
+            <div class="input-group">
+                <div class="player-input">
+                    <label for="player1Name"><i class="fas fa-user"></i> Oyuncu 1 Adı</label>
+                    <input type="text" id="player1Name" placeholder="Oyuncu 1 adını girin" value="Doğan Can">
+                </div>
+                <div class="player-input">
+                    <label for="player2Name"><i class="fas fa-user"></i> Oyuncu 2 Adı</label>
+                    <input type="text" id="player2Name" placeholder="Oyuncu 2 adını girin" value="Veysel">
+                </div>
+                <div class="player-input">
+                    <label for="player3Name"><i class="fas fa-user"></i> Oyuncu 3 Adı</label>
+                    <input type="text" id="player3Name" placeholder="Oyuncu 3 adını girin" value="Ersin">
+                </div>
+            </div>
+            <div class="button-group">
+                <button id="savePlayers" class="btn-primary">
+                    <i class="fas fa-play-circle"></i> Oyunu Başlat
+                </button>
+            </div>
+        </div>
+        
+        <!-- Oyun kontrolleri -->
+        <div id="gameControls" class="game-controls hidden fade-in">
+            <div class="score-inputs">
+                <div class="player-input">
+                    <label for="player1Score" id="player1Label"><i class="fas fa-star"></i> Doğan Can Kaç Sayı Yedi?</label>
+                    <input type="number" id="player1Score" placeholder="Sayı girin" min="0" inputmode="numeric" pattern="[0-9]*">
+                </div>
+                <div class="player-input">
+                    <label for="player2Score" id="player2Label"><i class="fas fa-star"></i> Veysel Kaç Sayı Yedi?</label>
+                    <input type="number" id="player2Score" placeholder="Sayı girin" min="0" inputmode="numeric" pattern="[0-9]*">
+                </div>
+                <div class="player-input">
+                    <label for="player3Score" id="player3Label"><i class="fas fa-star"></i> Ersin Kaç Sayı Yedi?</label>
+                    <input type="number" id="player3Score" placeholder="Sayı girin" min="0" inputmode="numeric" pattern="[0-9]*">
+                </div>
+            </div>
+            
+            <div class="options">
+                <div class="option-group">
+                    <div class="option-title"><i class="fas fa-palette"></i> Renk Durumu</div>
+                    <div class="option-buttons">
+                        <button id="colorlessBtn" class="option-btn active">Renksiz</button>
+                        <button id="coloredBtn" class="option-btn">Renkli</button>
+                    </div>
+                </div>
+                
+                <div class="option-group">
+                    <div class="option-title"><i class="fas fa-crown"></i> Bitiş Şeklini Seçiniz</div>
+                    <div class="option-buttons">
+                        <button id="normalBtn" class="option-btn active">Normal</button>
+                        <button id="okeyBtn" class="option-btn">Okeyle Bitti</button>
+                        <button id="doubleBtn" class="option-btn">Çifte Bitti</button>
+                        <button id="okeyDoubleBtn" class="option-btn">Okey+Çifte</button>
+                        <button id="nofinishBtn" class="option-btn nofinish">Kimse Bitemedi</button>
+                        <button id="caughtBtn" class="option-btn caught">Okey Dönerken Yakalandı</button>
+                        <button id="penaltyBtn" class="option-btn penalty">Ceza</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gizleme checkbox'ları -->
+            <div class="toggle-container">
+                <div class="toggle-item">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="hideDuserToggle" class="toggle-checkbox">
+                        <i class="fas fa-eye-slash"></i> Düşer Tablolarını Gizle
+                    </label>
+                </div>
+                <div class="toggle-item">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="hideScoreToggle" class="toggle-checkbox">
+                        <i class="fas fa-chart-simple"></i> Puan Tablolarını Gizle
+                    </label>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button id="addScore" class="btn-success">
+                    <i class="fas fa-calculator"></i> Ekle & Hesapla
+                </button>
+            </div>
+        </div>
+        
+        <!-- Skor tabloları -->
+        <div id="scoresDisplay" class="scores-section hidden fade-in">
+            <!-- Oyuncu 1 - Doğan Can -->
+            <div class="player-1 player-section">
+                <div class="player-score">
+                    <div class="score-header">
+                        <div class="player-name" id="displayPlayer1">
+                            <i class="fas fa-user"></i> <span id="displayPlayer1Name">Doğan Can</span> Yediği Sayılar
+                        </div>
+                        <div class="total-score" id="totalPlayer1">0</div>
+                    </div>
+                    
+                    <table class="score-table">
+                        <thead>
+                            <tr>
+                                <th>Sıra</th>
+                                <th>Hesaplanan</th>
+                                <th>Renk</th>
+                                <th>Oyun Tipi</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="player1Scores">
+                            <tr class="empty-state-row">
+                                <td colspan="5" class="empty-state">Henüz skor eklenmedi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="player-duser">
+                    <div class="duser-header">
+                        <div class="player-name" id="duserPlayer1Title">
+                            <i class="fas fa-chart-line"></i> <span id="duserPlayer1Name">Doğan Can</span> Düşer Tablosu
+                        </div>
+                        <div class="total-duser" id="totalDuserPlayer1">0</div>
+                    </div>
+                    
+                    <table class="duser-table">
+                        <thead>
+                            <tr>
+                                <th>Sıra</th>
+                                <th>Düşer Sayı</th>
+                                <th>Renk</th>
+                                <th>Oyun Tipi</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="player1DuserScores">
+                            <tr class="empty-state-row">
+                                <td colspan="5" class="empty-state">Henüz düşer sayı eklenmedi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="net-score" id="netScorePlayer1">NET PUAN: 0</div>
+                </div>
+            </div>
+            
+            <!-- Oyuncu 2 - Veysel -->
+            <div class="player-2 player-section">
+                <div class="player-score">
+                    <div class="score-header">
+                        <div class="player-name" id="displayPlayer2">
+                            <i class="fas fa-user"></i> <span id="displayPlayer2Name">Veysel</span> Yediği Sayılar
+                        </div>
+                        <div class="total-score" id="totalPlayer2">0</div>
+                    </div>
+                    
+                    <table class="score-table">
+                        <thead>
+                            <tr>
+                                <th>Sıra</th>
+                                <th>Hesaplanan</th>
+                                <th>Renk</th>
+                                <th>Oyun Tipi</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="player2Scores">
+                            <tr class="empty-state-row">
+                                <td colspan="5" class="empty-state">Henüz skor eklenmedi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="player-duser">
+                    <div class="duser-header">
+                        <div class="player-name" id="duserPlayer2Title">
+                            <i class="fas fa-chart-line"></i> <span id="duserPlayer2Name">Veysel</span> Düşer Tablosu
+                        </div>
+                        <div class="total-duser" id="totalDuserPlayer2">0</div>
+                    </div>
+                    
+                    <table class="duser-table">
+                        <thead>
+                            <tr>
+                                <th>Sıra</th>
+                                <th>Düşer Sayı</th>
+                                <th>Renk</th>
+                                <th>Oyun Tipi</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="player2DuserScores">
+                            <tr class="empty-state-row">
+                                <td colspan="5" class="empty-state">Henüz düşer sayı eklenmedi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="net-score" id="netScorePlayer2">NET PUAN: 0</div>
+                </div>
+            </div>
+            
+            <!-- Oyuncu 3 - Ersin -->
+            <div class="player-3 player-section">
+                <div class="player-score">
+                    <div class="score-header">
+                        <div class="player-name" id="displayPlayer3">
+                            <i class="fas fa-user"></i> <span id="displayPlayer3Name">Ersin</span> Yediği Sayılar
+                        </div>
+                        <div class="total-score" id="totalPlayer3">0</div>
+                    </div>
+                    
+                    <table class="score-table">
+                        <thead>
+                            <tr>
+                                <th>Sıra</th>
+                                <th>Hesaplanan</th>
+                                <th>Renk</th>
+                                <th>Oyun Tipi</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="player3Scores">
+                            <tr class="empty-state-row">
+                                <td colspan="5" class="empty-state">Henüz skor eklenmedi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="player-duser">
+                    <div class="duser-header">
+                        <div class="player-name" id="duserPlayer3Title">
+                            <i class="fas fa-chart-line"></i> <span id="duserPlayer3Name">Ersin</span> Düşer Tablosu
+                        </div>
+                        <div class="total-duser" id="totalDuserPlayer3">0</div>
+                    </div>
+                    
+                    <table class="duser-table">
+                        <thead>
+                            <tr>
+                                <th>Sıra</th>
+                                <th>Düşer Sayı</th>
+                                <th>Renk</th>
+                                <th>Oyun Tipi</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="player3DuserScores">
+                            <tr class="empty-state-row">
+                                <td colspan="5" class="empty-state">Henüz düşer sayı eklenmedi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="net-score" id="netScorePlayer3">NET PUAN: 0</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sıralama bölümü -->
+        <div id="differenceSection" class="differ-section hidden fade-in">
+            <h2><i class="fas fa-trophy"></i> Oyuncu Sıralaması</h2>
+            <div class="difference-container">
+                <div class="ranking-info" id="rankingInfo">
+                    <!-- Sıralama dinamik olarak doldurulacak -->
+                </div>
+                
+                <!-- El sayısı butonu -->
+                <div class="round-section">
+                    <button id="roundButton">Kaçıncı el oynanıyor?</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Kontrol butonları -->
+        <div id="gameActions" class="controls-section hidden fade-in">
+            <button id="resetGame" class="btn-danger">
+                <i class="fas fa-redo"></i> Maçı Sıfırla
+            </button>
+            <button id="clearAll" class="btn-danger">
+                <i class="fas fa-trash"></i> Tüm Verileri Sil
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Uygulama durumu
+        const state = {
+            player1: {
+                name: "Doğan Can",
+                scores: [],
+                duserScores: [],
+                total: 0,
+                duserTotal: 0,
+                netTotal: 0,
+                calculatedTotal: 0
+            },
+            player2: {
+                name: "Veysel",
+                scores: [],
+                duserScores: [],
+                total: 0,
+                duserTotal: 0,
+                netTotal: 0,
+                calculatedTotal: 0
+            },
+            player3: {
+                name: "Ersin",
+                scores: [],
+                duserScores: [],
+                total: 0,
+                duserTotal: 0,
+                netTotal: 0,
+                calculatedTotal: 0
+            },
+            gameOptions: {
+                colorType: "colorless",
+                gameType: "normal"
+            },
+            history: [],
+            soundEnabled: true,
+            hideDuserTables: false,
+            hideScoreTables: false,
+            audioContext: null,
+            audioInitialized: false,
+            currentFocus: null
+        };
+        
+        // DOM öğeleri
+        const playerSetup = document.getElementById('playerSetup');
+        const gameControls = document.getElementById('gameControls');
+        const scoresDisplay = document.getElementById('scoresDisplay');
+        const differenceSection = document.getElementById('differenceSection');
+        const gameActions = document.getElementById('gameActions');
+        const soundToggle = document.getElementById('soundToggle');
+        const hideDuserToggle = document.getElementById('hideDuserToggle');
+        const hideScoreToggle = document.getElementById('hideScoreToggle');
+        const roundButton = document.getElementById('roundButton');
+        
+        const player1NameInput = document.getElementById('player1Name');
+        const player2NameInput = document.getElementById('player2Name');
+        const player3NameInput = document.getElementById('player3Name');
+        const savePlayersBtn = document.getElementById('savePlayers');
+        
+        const player1ScoreInput = document.getElementById('player1Score');
+        const player2ScoreInput = document.getElementById('player2Score');
+        const player3ScoreInput = document.getElementById('player3Score');
+        const player1Label = document.getElementById('player1Label');
+        const player2Label = document.getElementById('player2Label');
+        const player3Label = document.getElementById('player3Label');
+        
+        const displayPlayer1Name = document.getElementById('displayPlayer1Name');
+        const displayPlayer2Name = document.getElementById('displayPlayer2Name');
+        const displayPlayer3Name = document.getElementById('displayPlayer3Name');
+        const duserPlayer1Name = document.getElementById('duserPlayer1Name');
+        const duserPlayer2Name = document.getElementById('duserPlayer2Name');
+        const duserPlayer3Name = document.getElementById('duserPlayer3Name');
+        
+        const colorlessBtn = document.getElementById('colorlessBtn');
+        const coloredBtn = document.getElementById('coloredBtn');
+        const normalBtn = document.getElementById('normalBtn');
+        const okeyBtn = document.getElementById('okeyBtn');
+        const doubleBtn = document.getElementById('doubleBtn');
+        const okeyDoubleBtn = document.getElementById('okeyDoubleBtn');
+        const nofinishBtn = document.getElementById('nofinishBtn');
+        const caughtBtn = document.getElementById('caughtBtn');
+        const penaltyBtn = document.getElementById('penaltyBtn');
+        
+        const addScoreBtn = document.getElementById('addScore');
+        const resetGameBtn = document.getElementById('resetGame');
+        const clearAllBtn = document.getElementById('clearAll');
+        
+        const totalPlayer1 = document.getElementById('totalPlayer1');
+        const totalPlayer2 = document.getElementById('totalPlayer2');
+        const totalPlayer3 = document.getElementById('totalPlayer3');
+        
+        const player1Scores = document.getElementById('player1Scores');
+        const player2Scores = document.getElementById('player2Scores');
+        const player3Scores = document.getElementById('player3Scores');
+        
+        const totalDuserPlayer1 = document.getElementById('totalDuserPlayer1');
+        const totalDuserPlayer2 = document.getElementById('totalDuserPlayer2');
+        const totalDuserPlayer3 = document.getElementById('totalDuserPlayer3');
+        
+        const netScorePlayer1 = document.getElementById('netScorePlayer1');
+        const netScorePlayer2 = document.getElementById('netScorePlayer2');
+        const netScorePlayer3 = document.getElementById('netScorePlayer3');
+        
+        const rankingInfo = document.getElementById('rankingInfo');
+        
+        const player1DuserScores = document.getElementById('player1DuserScores');
+        const player2DuserScores = document.getElementById('player2DuserScores');
+        const player3DuserScores = document.getElementById('player3DuserScores');
+        
+        // Düşer tablolarını gizleme toggle'ı
+        hideDuserToggle.addEventListener('change', function() {
+            state.hideDuserTables = this.checked;
+            toggleDuserTables();
+            saveToStorage();
+        });
+        
+        // Puan tablolarını gizleme toggle'ı
+        hideScoreToggle.addEventListener('change', function() {
+            state.hideScoreTables = this.checked;
+            toggleScoreTables();
+            saveToStorage();
+        });
+        
+        function toggleDuserTables() {
+            const duserElements = document.querySelectorAll('.player-duser');
+            duserElements.forEach(element => {
+                if (state.hideDuserTables) {
+                    element.classList.add('hidden');
+                } else {
+                    element.classList.remove('hidden');
+                }
+            });
+        }
+        
+        function toggleScoreTables() {
+            const scoreElements = document.querySelectorAll('.player-score');
+            scoreElements.forEach(element => {
+                if (state.hideScoreTables) {
+                    element.classList.add('hidden');
+                } else {
+                    element.classList.remove('hidden');
+                }
+            });
+        }
+        
+        // El sayısı butonu
+        roundButton.addEventListener('click', function() {
+            playClickSound();
+            updateRoundButton();
+        });
+        
+        // El sayısı butonunu güncelle
+        function updateRoundButton() {
+            const totalRounds = state.player1.duserScores.length + 
+                               state.player2.duserScores.length + 
+                               state.player3.duserScores.length;
+            
+            if (totalRounds === 0) {
+                roundButton.textContent = "0. el oynanıyor";
+            } else {
+                const roundNumber = Math.floor(totalRounds / 2) + 1;
+                roundButton.textContent = `${roundNumber}. el oynanıyor`;
+            }
+        }
+        
+        // Input focus takibi
+        player1ScoreInput.addEventListener('focus', () => {
+            state.currentFocus = 'player1';
+        });
+        
+        player2ScoreInput.addEventListener('focus', () => {
+            state.currentFocus = 'player2';
+        });
+        
+        player3ScoreInput.addEventListener('focus', () => {
+            state.currentFocus = 'player3';
+        });
+        
+        // Sayı girişini sadeleştir
+        function handleNumberInput(e) {
+            e.target.value = e.target.value.replace(/[^0-9]/g, '');
+        }
+        
+        player1ScoreInput.addEventListener('input', handleNumberInput);
+        player2ScoreInput.addEventListener('input', handleNumberInput);
+        player3ScoreInput.addEventListener('input', handleNumberInput);
+        
+        // Klavye kısayolları
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !gameControls.classList.contains('hidden')) {
+                addScoreBtn.click();
+            }
+            
+            if (e.key === 'Escape') {
+                player1ScoreInput.value = '';
+                player2ScoreInput.value = '';
+                player3ScoreInput.value = '';
+                if (state.currentFocus === 'player1') {
+                    player1ScoreInput.focus();
+                } else if (state.currentFocus === 'player2') {
+                    player2ScoreInput.focus();
+                } else if (state.currentFocus === 'player3') {
+                    player3ScoreInput.focus();
+                }
+            }
+        });
+        
+        // Web Audio API ile ses efektleri
+        function initAudio() {
+            if (state.audioInitialized) return;
+            
+            try {
+                state.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                state.audioInitialized = true;
+                
+                const initAudioOnClick = () => {
+                    if (state.audioContext && state.audioContext.state === 'suspended') {
+                        state.audioContext.resume();
+                    }
+                    document.removeEventListener('click', initAudioOnClick);
+                };
+                document.addEventListener('click', initAudioOnClick);
+                
+            } catch (e) {
+                console.error("Audio context oluşturulamadı:", e);
+            }
+        }
+        
+        function playClickSound() {
+            if (!state.soundEnabled || !state.audioContext) return;
+            
+            try {
+                const oscillator = state.audioContext.createOscillator();
+                const gainNode = state.audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(state.audioContext.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.15, state.audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, state.audioContext.currentTime + 0.1);
+                
+                oscillator.start(state.audioContext.currentTime);
+                oscillator.stop(state.audioContext.currentTime + 0.1);
+            } catch (e) {
+                console.log("Ses çalınamadı:", e);
+            }
+        }
+        
+        function playAddScoreSound() {
+            if (!state.soundEnabled || !state.audioContext) return;
+            
+            try {
+                const oscillator = state.audioContext.createOscillator();
+                const gainNode = state.audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(state.audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(523.25, state.audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(659.25, state.audioContext.currentTime + 0.1);
+                oscillator.frequency.setValueAtTime(783.99, state.audioContext.currentTime + 0.2);
+                
+                oscillator.type = 'triangle';
+                
+                gainNode.gain.setValueAtTime(0.08, state.audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, state.audioContext.currentTime + 0.3);
+                
+                oscillator.start(state.audioContext.currentTime);
+                oscillator.stop(state.audioContext.currentTime + 0.3);
+            } catch (e) {
+                console.log("Ses çalınamadı:", e);
+            }
+        }
+        
+        function playSuccessSound() {
+            if (!state.soundEnabled || !state.audioContext) return;
+            
+            try {
+                const oscillator = state.audioContext.createOscillator();
+                const gainNode = state.audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(state.audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(659.25, state.audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(830.61, state.audioContext.currentTime + 0.1);
+                oscillator.frequency.setValueAtTime(987.77, state.audioContext.currentTime + 0.2);
+                
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.1, state.audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, state.audioContext.currentTime + 0.3);
+                
+                oscillator.start(state.audioContext.currentTime);
+                oscillator.stop(state.audioContext.currentTime + 0.3);
+            } catch (e) {
+                console.log("Ses çalınamadı:", e);
+            }
+        }
+        
+        function playDeleteSound() {
+            if (!state.soundEnabled || !state.audioContext) return;
+            
+            try {
+                const oscillator = state.audioContext.createOscillator();
+                const gainNode = state.audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(state.audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(392, state.audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(311.13, state.audioContext.currentTime + 0.1);
+                oscillator.frequency.setValueAtTime(261.63, state.audioContext.currentTime + 0.2);
+                
+                oscillator.type = 'sawtooth';
+                
+                gainNode.gain.setValueAtTime(0.08, state.audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, state.audioContext.currentTime + 0.3);
+                
+                oscillator.start(state.audioContext.currentTime);
+                oscillator.stop(state.audioContext.currentTime + 0.3);
+            } catch (e) {
+                console.log("Ses çalınamadı:", e);
+            }
+        }
+        
+        function playResetSound() {
+            if (!state.soundEnabled || !state.audioContext) return;
+            
+            try {
+                const oscillator = state.audioContext.createOscillator();
+                const gainNode = state.audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(state.audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(261.63, state.audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(329.63, state.audioContext.currentTime + 0.1);
+                oscillator.frequency.setValueAtTime(392, state.audioContext.currentTime + 0.2);
+                
+                oscillator.type = 'square';
+                
+                gainNode.gain.setValueAtTime(0.08, state.audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, state.audioContext.currentTime + 0.3);
+                
+                oscillator.start(state.audioContext.currentTime);
+                oscillator.stop(state.audioContext.currentTime + 0.3);
+            } catch (e) {
+                console.log("Ses çalınamadı:", e);
+            }
+        }
+        
+        // Sayfa yüklendiğinde
+        document.addEventListener('DOMContentLoaded', () => {
+            initAudio();
+            loadFromStorage();
+            updateUI();
+            toggleDuserTables();
+            toggleScoreTables();
+            updateRoundButton();
+            
+            const savedSound = localStorage.getItem("okeySoundEnabled");
+            if (savedSound !== null) {
+                state.soundEnabled = savedSound === 'true';
+                updateSoundButton();
+            }
+        });
+        
+        // Ses aç/kapa butonu
+        soundToggle.addEventListener('click', () => {
+            playClickSound();
+            state.soundEnabled = !state.soundEnabled;
+            updateSoundButton();
+            saveToStorage();
+        });
+        
+        function updateSoundButton() {
+            const icon = soundToggle.querySelector('i');
+            
+            if (state.soundEnabled) {
+                icon.className = 'fas fa-volume-up';
+                soundToggle.classList.remove('sound-off');
+                soundToggle.classList.add('sound-on');
+            } else {
+                icon.className = 'fas fa-volume-mute';
+                soundToggle.classList.remove('sound-on');
+                soundToggle.classList.add('sound-off');
+            }
+        }
+        
+        // Oyuncuları kaydet
+        savePlayersBtn.addEventListener('click', () => {
+            playClickSound();
+            
+            const player1Name = player1NameInput.value.trim() || "Doğan Can";
+            const player2Name = player2NameInput.value.trim() || "Veysel";
+            const player3Name = player3NameInput.value.trim() || "Ersin";
+            
+            state.player1.name = player1Name;
+            state.player2.name = player2Name;
+            state.player3.name = player3Name;
+            
+            // Input etiketlerini güncelle
+            player1Label.innerHTML = `<i class="fas fa-star"></i> ${player1Name} Kaç Sayı Yedi?`;
+            player2Label.innerHTML = `<i class="fas fa-star"></i> ${player2Name} Kaç Sayı Yedi?`;
+            player3Label.innerHTML = `<i class="fas fa-star"></i> ${player3Name} Kaç Sayı Yedi?`;
+            
+            playerSetup.classList.add('hidden');
+            gameControls.classList.remove('hidden');
+            scoresDisplay.classList.remove('hidden');
+            differenceSection.classList.remove('hidden');
+            gameActions.classList.remove('hidden');
+            
+            saveToStorage();
+            updateUI();
+            playSuccessSound();
+            
+            if (state.audioContext && state.audioContext.state === 'suspended') {
+                state.audioContext.resume();
+            }
+        });
+        
+        // Renk seçenekleri
+        colorlessBtn.addEventListener('click', () => {
+            playClickSound();
+            state.gameOptions.colorType = "colorless";
+            colorlessBtn.classList.add('active');
+            coloredBtn.classList.remove('active');
+        });
+        
+        coloredBtn.addEventListener('click', () => {
+            playClickSound();
+            state.gameOptions.colorType = "colored";
+            coloredBtn.classList.add('active');
+            colorlessBtn.classList.remove('active');
+        });
+        
+        // Oyun tipi seçenekleri
+        normalBtn.addEventListener('click', () => {
+            playClickSound();
+            state.gameOptions.gameType = "normal";
+            updateGameTypeButtons('normal');
+        });
+        
+        okeyBtn.addEventListener('click', () => {
+            playClickSound();
+            state.gameOptions.gameType = "okey";
+            updateGameTypeButtons('okey');
+        });
+        
+        doubleBtn.addEventListener('click', () => {
+            playClickSound();
+            state.gameOptions.gameType = "double";
+            updateGameTypeButtons('double');
+        });
+        
+        okeyDoubleBtn.addEventListener('click', () => {
+            playClickSound();
+            state.gameOptions.gameType = "okeyDouble";
+            updateGameTypeButtons('okeyDouble');
+        });
+        
+        nofinishBtn.addEventListener('click', () => {
+            playClickSound();
+            state.gameOptions.gameType = "nofinish";
+            updateGameTypeButtons('nofinish');
+        });
+        
+        caughtBtn.addEventListener('click', () => {
+            playClickSound();
+            state.gameOptions.gameType = "caught";
+            updateGameTypeButtons('caught');
+        });
+        
+        penaltyBtn.addEventListener('click', () => {
+            playClickSound();
+            state.gameOptions.gameType = "penalty";
+            updateGameTypeButtons('penalty');
+        });
+        
+        function updateGameTypeButtons(type) {
+            const buttons = [normalBtn, okeyBtn, doubleBtn, okeyDoubleBtn, nofinishBtn, caughtBtn, penaltyBtn];
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            switch(type) {
+                case 'normal': normalBtn.classList.add('active'); break;
+                case 'okey': okeyBtn.classList.add('active'); break;
+                case 'double': doubleBtn.classList.add('active'); break;
+                case 'okeyDouble': okeyDoubleBtn.classList.add('active'); break;
+                case 'nofinish': nofinishBtn.classList.add('active'); break;
+                case 'caught': caughtBtn.classList.add('active'); break;
+                case 'penalty': penaltyBtn.classList.add('active'); break;
+            }
+        }
+        
+        // Skor ekleme - YENİ MANTIK
+        addScoreBtn.addEventListener('click', () => {
+            playClickSound();
+            
+            const player1Score = parseInt(player1ScoreInput.value) || 0;
+            const player2Score = parseInt(player2ScoreInput.value) || 0;
+            const player3Score = parseInt(player3ScoreInput.value) || 0;
+            
+            // Değer girilip girilmediğini kontrol et
+            const player1HasValue = player1ScoreInput.value !== '';
+            const player2HasValue = player2ScoreInput.value !== '';
+            const player3HasValue = player3ScoreInput.value !== '';
+            
+            // Sadece 0'dan büyük sayı girilen oyuncuları bul
+            const player1HasValidScore = player1HasValue && player1Score > 0;
+            const player2HasValidScore = player2HasValue && player2Score > 0;
+            const player3HasValidScore = player3HasValue && player3Score > 0;
+            
+            // En az bir geçerli skor girilmeli
+            if (!player1HasValidScore && !player2HasValidScore && !player3HasValidScore) {
+                alert("En az bir oyuncu için 0'dan büyük bir skor girmelisiniz!");
+                return;
+            }
+            
+            // Geçmişi kaydet
+            state.history.push({
+                player1: JSON.parse(JSON.stringify(state.player1)),
+                player2: JSON.parse(JSON.stringify(state.player2)),
+                player3: JSON.parse(JSON.stringify(state.player3))
+            });
+            
+            // Geçerli skor girilen oyuncuların puanlarını hesapla ve ekle
+            if (player1HasValidScore) {
+                const calculated = calculateScore(player1Score, state.gameOptions);
+                state.player1.scores.push({
+                    baseScore: player1Score,
+                    calculated: calculated,
+                    options: {...state.gameOptions},
+                    colorType: state.gameOptions.colorType,
+                    gameType: state.gameOptions.gameType
+                });
+                state.player1.calculatedTotal += calculated;
+            }
+            
+            if (player2HasValidScore) {
+                const calculated = calculateScore(player2Score, state.gameOptions);
+                state.player2.scores.push({
+                    baseScore: player2Score,
+                    calculated: calculated,
+                    options: {...state.gameOptions},
+                    colorType: state.gameOptions.colorType,
+                    gameType: state.gameOptions.gameType
+                });
+                state.player2.calculatedTotal += calculated;
+            }
+            
+            if (player3HasValidScore) {
+                const calculated = calculateScore(player3Score, state.gameOptions);
+                state.player3.scores.push({
+                    baseScore: player3Score,
+                    calculated: calculated,
+                    options: {...state.gameOptions},
+                    colorType: state.gameOptions.colorType,
+                    gameType: state.gameOptions.gameType
+                });
+                state.player3.calculatedTotal += calculated;
+            }
+            
+            // Skor girilmeyen (boş bırakılan) oyunculara düşer ekle
+            // 0 girilen oyunculara düşer eklenmez
+            const players = [
+                { hasValue: player1HasValue, hasValidScore: player1HasValidScore, player: state.player1 },
+                { hasValue: player2HasValue, hasValidScore: player2HasValidScore, player: state.player2 },
+                { hasValue: player3HasValue, hasValidScore: player3HasValidScore, player: state.player3 }
+            ];
+            
+            players.forEach(p => {
+                // Sadece değer girilmeyen (boş bırakılan) oyunculara düşer ekle
+                if (!p.hasValue) {
+                    // "Okey Dönerken Yakalandı" seçilirse özel düşer hesapla
+                    if (state.gameOptions.gameType === "caught") {
+                        const duserScore = state.gameOptions.colorType === "colorless" ? 50 : 100;
+                        p.player.duserScores.push({
+                            duser: duserScore,
+                            options: {...state.gameOptions},
+                            colorType: state.gameOptions.colorType,
+                            gameType: state.gameOptions.gameType
+                        });
+                        p.player.duserTotal += duserScore;
+                    }
+                    // Diğer tüm oyun tiplerinde normal düşer hesapla (penalty ve nofinish hariç)
+                    else if (state.gameOptions.gameType !== "nofinish" && 
+                             state.gameOptions.gameType !== "penalty") {
+                        
+                        const duserScore = calculateDuserScore(state.gameOptions);
+                        
+                        p.player.duserScores.push({
+                            duser: duserScore,
+                            options: {...state.gameOptions},
+                            colorType: state.gameOptions.colorType,
+                            gameType: state.gameOptions.gameType
+                        });
+                        
+                        p.player.duserTotal += duserScore;
+                    }
+                }
+            });
+            
+            // NET skorları hesapla
+            state.player1.netTotal = state.player1.calculatedTotal - state.player1.duserTotal;
+            state.player2.netTotal = state.player2.calculatedTotal - state.player2.duserTotal;
+            state.player3.netTotal = state.player3.calculatedTotal - state.player3.duserTotal;
+            
+            // Toplam skorları güncelle
+            state.player1.total = state.player1.netTotal;
+            state.player2.total = state.player2.netTotal;
+            state.player3.total = state.player3.netTotal;
+            
+            // Inputları temizle
+            player1ScoreInput.value = '';
+            player2ScoreInput.value = '';
+            player3ScoreInput.value = '';
+            
+            // Seçenekleri default'a döndür
+            state.gameOptions.colorType = "colorless";
+            state.gameOptions.gameType = "normal";
+            
+            colorlessBtn.classList.add('active');
+            coloredBtn.classList.remove('active');
+            updateGameTypeButtons('normal');
+            
+            saveToStorage();
+            updateUI();
+            playAddScoreSound();
+            
+            differenceSection.classList.add('fade-in');
+        });
+        
+        // Hesaplanan skor hesaplama
+        function calculateScore(baseScore, options) {
+            if (options.gameType === "penalty" || options.gameType === "caught") {
+                return baseScore;
+            }
+            
+            let multiplier = 1;
+            
+            if (options.colorType === "colorless") {
+                multiplier = 5;
+            } else if (options.colorType === "colored") {
+                multiplier = 10;
+            }
+            
+            if (options.gameType === "okey") {
+                multiplier *= 2;
+            } else if (options.gameType === "double") {
+                multiplier = options.colorType === "colorless" ? 10 : 20;
+            } else if (options.gameType === "okeyDouble") {
+                multiplier *= 4;
+            }
+            
+            return baseScore * multiplier;
+        }
+        
+        // Düşer sayı hesaplama
+        function calculateDuserScore(options) {
+            const { colorType, gameType } = options;
+            
+            if (gameType === "penalty" || gameType === "caught" || gameType === "nofinish") return 0;
+            
+            if (gameType === "normal" && colorType === "colorless") return 50;
+            if (gameType === "normal" && colorType === "colored") return 100;
+            if (gameType === "okey" && colorType === "colorless") return 500;
+            if (gameType === "okey" && colorType === "colored") return 1000;
+            if (gameType === "okeyDouble" && colorType === "colorless") return 2000;
+            if (gameType === "okeyDouble" && colorType === "colored") return 4000;
+            
+            if (gameType === "double") {
+                return colorType === "colorless" ? 1000 : 2000;
+            }
+            
+            return 0;
+        }
+        
+        // Maçı sıfırla
+        resetGameBtn.addEventListener('click', () => {
+            playClickSound();
+            if (confirm("Maçı sıfırlamak istediğinize emin misiniz? Tüm skorlar sıfırlanacak.")) {
+                resetAllScores();
+                saveToStorage();
+                updateUI();
+                playResetSound();
+            }
+        });
+        
+        function resetAllScores() {
+            state.player1.scores = [];
+            state.player1.duserScores = [];
+            state.player1.total = 0;
+            state.player1.duserTotal = 0;
+            state.player1.netTotal = 0;
+            state.player1.calculatedTotal = 0;
+            
+            state.player2.scores = [];
+            state.player2.duserScores = [];
+            state.player2.total = 0;
+            state.player2.duserTotal = 0;
+            state.player2.netTotal = 0;
+            state.player2.calculatedTotal = 0;
+            
+            state.player3.scores = [];
+            state.player3.duserScores = [];
+            state.player3.total = 0;
+            state.player3.duserTotal = 0;
+            state.player3.netTotal = 0;
+            state.player3.calculatedTotal = 0;
+            
+            state.history = [];
+        }
+        
+        // Tüm verileri sil
+        clearAllBtn.addEventListener('click', () => {
+            playClickSound();
+            if (confirm("Tüm verileri silmek istediğinize emin misiniz? Bu işlem geri alınamaz!")) {
+                // State'i sıfırla
+                state.player1 = {
+                    name: "Doğan Can",
+                    scores: [],
+                    duserScores: [],
+                    total: 0,
+                    duserTotal: 0,
+                    netTotal: 0,
+                    calculatedTotal: 0
+                };
+                
+                state.player2 = {
+                    name: "Veysel",
+                    scores: [],
+                    duserScores: [],
+                    total: 0,
+                    duserTotal: 0,
+                    netTotal: 0,
+                    calculatedTotal: 0
+                };
+                
+                state.player3 = {
+                    name: "Ersin",
+                    scores: [],
+                    duserScores: [],
+                    total: 0,
+                    duserTotal: 0,
+                    netTotal: 0,
+                    calculatedTotal: 0
+                };
+                
+                state.gameOptions = {
+                    colorType: "colorless",
+                    gameType: "normal"
+                };
+                
+                state.history = [];
+                state.soundEnabled = true;
+                state.hideDuserTables = false;
+                state.hideScoreTables = false;
+                hideDuserToggle.checked = false;
+                hideScoreToggle.checked = false;
+                updateSoundButton();
+                
+                // Inputları sıfırla
+                player1NameInput.value = "Doğan Can";
+                player2NameInput.value = "Veysel";
+                player3NameInput.value = "Ersin";
+                player1ScoreInput.value = '';
+                player2ScoreInput.value = '';
+                player3ScoreInput.value = '';
+                
+                // Seçenekleri sıfırla
+                colorlessBtn.classList.add('active');
+                coloredBtn.classList.remove('active');
+                updateGameTypeButtons('normal');
+                
+                // Görünümü sıfırla
+                playerSetup.classList.remove('hidden');
+                gameControls.classList.add('hidden');
+                scoresDisplay.classList.add('hidden');
+                differenceSection.classList.add('hidden');
+                gameActions.classList.add('hidden');
+                
+                // LocalStorage'dan sil
+                localStorage.removeItem("okeyScoreApp");
+                localStorage.removeItem("okeySoundEnabled");
+                
+                updateUI();
+                toggleDuserTables();
+                toggleScoreTables();
+                playDeleteSound();
+            }
+        });
+        
+        // UI güncelleme
+        function updateUI() {
+            // Oyuncu adlarını güncelle
+            displayPlayer1Name.textContent = state.player1.name;
+            displayPlayer2Name.textContent = state.player2.name;
+            displayPlayer3Name.textContent = state.player3.name;
+            duserPlayer1Name.textContent = state.player1.name;
+            duserPlayer2Name.textContent = state.player2.name;
+            duserPlayer3Name.textContent = state.player3.name;
+            
+            // Toplam skorları güncelle
+            totalPlayer1.textContent = state.player1.calculatedTotal;
+            totalPlayer2.textContent = state.player2.calculatedTotal;
+            totalPlayer3.textContent = state.player3.calculatedTotal;
+            
+            // Düşer toplamlarını güncelle
+            totalDuserPlayer1.textContent = state.player1.duserTotal;
+            totalDuserPlayer2.textContent = state.player2.duserTotal;
+            totalDuserPlayer3.textContent = state.player3.duserTotal;
+            
+            // NET skorları güncelle
+            netScorePlayer1.textContent = `NET PUAN: ${state.player1.netTotal}`;
+            netScorePlayer2.textContent = `NET PUAN: ${state.player2.netTotal}`;
+            netScorePlayer3.textContent = `NET PUAN: ${state.player3.netTotal}`;
+            
+            // Skor tablolarını güncelle
+            updateScoreTable(player1Scores, state.player1.scores, "score", "player1");
+            updateScoreTable(player2Scores, state.player2.scores, "score", "player2");
+            updateScoreTable(player3Scores, state.player3.scores, "score", "player3");
+            
+            // Düşer tablolarını güncelle
+            updateDuserTable(player1DuserScores, state.player1.duserScores, "player1");
+            updateDuserTable(player2DuserScores, state.player2.duserScores, "player2");
+            updateDuserTable(player3DuserScores, state.player3.duserScores, "player3");
+            
+            // Sıralamayı güncelle
+            updateRanking();
+            
+            // El sayısı butonunu güncelle
+            updateRoundButton();
+        }
+        
+        // Skor tablosunu güncelle
+        function updateScoreTable(tableElement, scores, type, playerId) {
+            tableElement.innerHTML = '';
+            
+            if (scores.length === 0) {
+                const emptyRow = document.createElement('tr');
+                emptyRow.className = 'empty-state-row fade-in';
+                emptyRow.innerHTML = `<td colspan="5" class="empty-state">Henüz skor eklenmedi</td>`;
+                tableElement.appendChild(emptyRow);
+                return;
+            }
+            
+            scores.forEach((score, index) => {
+                const row = document.createElement('tr');
+                row.className = 'fade-in';
+                
+                const colorClass = score.colorType === "colored" ? "color-colored" : "color-colorless";
+                const colorText = score.colorType === "colored" ? "Renkli" : "Renksiz";
+                
+                let gameClass = "game-normal";
+                let gameText = "Normal";
+                
+                switch(score.gameType) {
+                    case "okey":
+                        gameClass = "game-okey";
+                        gameText = "Okey Yedi";
+                        break;
+                    case "double":
+                        gameClass = "game-double";
+                        gameText = "Çifte Bitti";
+                        break;
+                    case "okeyDouble":
+                        gameClass = "game-okey-double";
+                        gameText = "Okey+Çifte";
+                        break;
+                    case "penalty":
+                        gameClass = "game-penalty";
+                        gameText = "Ceza";
+                        break;
+                    case "caught":
+                        gameClass = "game-caught";
+                        gameText = "Okey Dönerken Yakalandı";
+                        break;
+                    case "nofinish":
+                        gameClass = "game-nofinish";
+                        gameText = "Kimse Bitemedi";
+                        break;
+                }
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><strong>${score.baseScore} = ${score.calculated}</strong></td>
+                    <td>
+                        <span class="color-badge ${colorClass}">${colorText}</span>
+                    </td>
+                    <td>
+                        <span class="game-badge ${gameClass}">${gameText}</span>
+                    </td>
+                    <td>
+                        <button class="delete-btn" data-index="${index}" data-type="score" data-player="${playerId}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tableElement.appendChild(row);
+            });
+            
+            // Silme butonlarına event ekle
+            tableElement.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    playClickSound();
+                    const index = parseInt(this.getAttribute('data-index'));
+                    const playerType = this.getAttribute('data-player');
+                    
+                    if (confirm("Bu skoru silmek istediğinize emin misiniz?")) {
+                        deleteScore(index, playerType);
+                    }
+                });
+            });
+        }
+        
+        // Düşer tablosunu güncelle
+        function updateDuserTable(tableElement, duserScores, playerId) {
+            tableElement.innerHTML = '';
+            
+            if (duserScores.length === 0) {
+                const emptyRow = document.createElement('tr');
+                emptyRow.className = 'empty-state-row fade-in';
+                emptyRow.innerHTML = `<td colspan="5" class="empty-state">Henüz düşer sayı eklenmedi</td>`;
+                tableElement.appendChild(emptyRow);
+                return;
+            }
+            
+            duserScores.forEach((score, index) => {
+                const row = document.createElement('tr');
+                row.className = 'fade-in';
+                
+                const colorClass = score.colorType === "colored" ? "color-colored" : "color-colorless";
+                const colorText = score.colorType === "colored" ? "Renkli" : "Renksiz";
+                
+                let gameClass = "game-normal";
+                let gameText = "Normal";
+                
+                switch(score.gameType) {
+                    case "okey":
+                        gameClass = "game-okey";
+                        gameText = "Okey Vurdu";
+                        break;
+                    case "double":
+                        gameClass = "game-double";
+                        gameText = "Çifte Bitti";
+                        break;
+                    case "okeyDouble":
+                        gameClass = "game-okey-double";
+                        gameText = "Okey+Çifte";
+                        break;
+                    case "caught":
+                        gameClass = "game-caught";
+                        gameText = "Okey Dönerken Yakaladı";
+                        break;
+                    case "nofinish":
+                        gameClass = "game-nofinish";
+                        gameText = "Kimse Bitemedi";
+                        break;
+                }
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><strong>${score.duser}</strong></td>
+                    <td>
+                        <span class="color-badge ${colorClass}">${colorText}</span>
+                    </td>
+                    <td>
+                        <span class="game-badge ${gameClass}">${gameText}</span>
+                    </td>
+                    <td>
+                        <button class="delete-btn" data-index="${index}" data-type="duser" data-player="${playerId}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tableElement.appendChild(row);
+            });
+            
+            // Silme butonlarına event ekle
+            tableElement.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    playClickSound();
+                    const index = parseInt(this.getAttribute('data-index'));
+                    const playerType = this.getAttribute('data-player');
+                    
+                    if (confirm("Bu düşer sayıyı silmek istediğinize emin misiniz?")) {
+                        deleteDuserScore(index, playerType);
+                    }
+                });
+            });
+        }
+        
+        // Skor silme - YENİ MANTIK (ilişki kaldırıldı)
+        function deleteScore(index, playerType) {
+            state.history.push({
+                player1: JSON.parse(JSON.stringify(state.player1)),
+                player2: JSON.parse(JSON.stringify(state.player2)),
+                player3: JSON.parse(JSON.stringify(state.player3))
+            });
+            
+            const player = getPlayer(playerType);
+            const deletedScore = player.scores[index];
+            
+            player.scores.splice(index, 1);
+            player.calculatedTotal -= deletedScore.calculated;
+            
+            // DİKKAT: Düşer kayıtları artık silinmiyor!
+            // Sadece puan siliniyor, düşer kayıtlarına dokunulmuyor
+            
+            // Tüm oyuncuların net skorlarını güncelle
+            [state.player1, state.player2, state.player3].forEach(p => {
+                p.netTotal = p.calculatedTotal - p.duserTotal;
+                p.total = p.netTotal;
+            });
+            
+            saveToStorage();
+            updateUI();
+            playDeleteSound();
+        }
+        
+        // Düşer skor silme
+        function deleteDuserScore(index, playerType) {
+            state.history.push({
+                player1: JSON.parse(JSON.stringify(state.player1)),
+                player2: JSON.parse(JSON.stringify(state.player2)),
+                player3: JSON.parse(JSON.stringify(state.player3))
+            });
+            
+            const player = getPlayer(playerType);
+            
+            const deletedDuser = player.duserScores[index];
+            
+            player.duserScores.splice(index, 1);
+            player.duserTotal -= deletedDuser.duser;
+            
+            player.netTotal = player.calculatedTotal - player.duserTotal;
+            player.total = player.netTotal;
+            
+            saveToStorage();
+            updateUI();
+            playDeleteSound();
+        }
+        
+        function getPlayer(playerType) {
+            switch(playerType) {
+                case 'player1': return state.player1;
+                case 'player2': return state.player2;
+                case 'player3': return state.player3;
+                default: return null;
+            }
+        }
+        
+        // Sıralamayı güncelle
+        function updateRanking() {
+            const players = [
+                { name: state.player1.name, netTotal: state.player1.netTotal, id: 'player1' },
+                { name: state.player2.name, netTotal: state.player2.netTotal, id: 'player2' },
+                { name: state.player3.name, netTotal: state.player3.netTotal, id: 'player3' }
+            ];
+            
+            // NET puana göre sırala (düşükten yükseğe)
+            players.sort((a, b) => a.netTotal - b.netTotal);
+            
+            let rankingHTML = '<div class="ranking-list">';
+            
+            players.forEach((player, index) => {
+                let medalEmoji = '';
+                switch(index) {
+                    case 0: medalEmoji = '🥇'; break;
+                    case 1: medalEmoji = '🥈'; break;
+                    case 2: medalEmoji = '🥉'; break;
+                }
+                
+                rankingHTML += `
+                    <div class="ranking-item">
+                        <span>
+                            <span class="ranking-position">${index + 1}</span>
+                            <strong style="color: ${index === 0 ? '#ffd700' : (index === 1 ? '#c0c0c0' : (index === 2 ? '#cd7f32' : 'white'))}">
+                                ${medalEmoji} ${player.name}
+                            </strong>
+                        </span>
+                        <span style="font-weight: 700;">${player.netTotal} puan</span>
+                    </div>
+                `;
+            });
+            
+            rankingHTML += '</div>';
+            rankingInfo.innerHTML = rankingHTML;
+        }
+        
+        // LocalStorage'a kaydet
+        function saveToStorage() {
+            const data = {
+                player1: state.player1,
+                player2: state.player2,
+                player3: state.player3,
+                gameOptions: state.gameOptions,
+                history: state.history,
+                hideDuserTables: state.hideDuserTables,
+                hideScoreTables: state.hideScoreTables
+            };
+            
+            localStorage.setItem("okeyScoreApp", JSON.stringify(data));
+            localStorage.setItem("okeySoundEnabled", state.soundEnabled);
+        }
+        
+        // LocalStorage'dan yükle
+        function loadFromStorage() {
+            const savedData = localStorage.getItem("okeyScoreApp");
+            
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    
+                    if (data.player3) {
+                        state.player1 = data.player1 || state.player1;
+                        state.player2 = data.player2 || state.player2;
+                        state.player3 = data.player3 || state.player3;
+                        state.gameOptions = data.gameOptions || state.gameOptions;
+                        state.history = data.history || [];
+                        state.hideDuserTables = data.hideDuserTables || false;
+                        state.hideScoreTables = data.hideScoreTables || false;
+                        
+                        // Checkbox'ları güncelle
+                        hideDuserToggle.checked = state.hideDuserTables;
+                        hideScoreToggle.checked = state.hideScoreTables;
+                        
+                        if (data.player1) player1NameInput.value = data.player1.name;
+                        if (data.player2) player2NameInput.value = data.player2.name;
+                        if (data.player3) player3NameInput.value = data.player3.name;
+                        
+                        if (data.player1 && data.player1.scores.length > 0) {
+                            playerSetup.classList.add('hidden');
+                            gameControls.classList.remove('hidden');
+                            scoresDisplay.classList.remove('hidden');
+                            differenceSection.classList.remove('hidden');
+                            gameActions.classList.remove('hidden');
+                            
+                            // Input etiketlerini güncelle
+                            player1Label.innerHTML = `<i class="fas fa-star"></i> ${state.player1.name} Kaç Sayı Yedi?`;
+                            player2Label.innerHTML = `<i class="fas fa-star"></i> ${state.player2.name} Kaç Sayı Yedi?`;
+                            player3Label.innerHTML = `<i class="fas fa-star"></i> ${state.player3.name} Kaç Sayı Yedi?`;
+                        }
+                        
+                        // Seçenek butonlarını güncelle
+                        if (state.gameOptions.colorType === "colored") {
+                            coloredBtn.classList.add('active');
+                            colorlessBtn.classList.remove('active');
+                        } else {
+                            colorlessBtn.classList.add('active');
+                            coloredBtn.classList.remove('active');
+                        }
+                        
+                        updateGameTypeButtons(state.gameOptions.gameType);
+                    }
+                    
+                } catch (error) {
+                    console.error("Kayıtlı veri yüklenirken hata oluştu:", error);
+                    localStorage.removeItem("okeyScoreApp");
+                    localStorage.removeItem("okeySoundEnabled");
+                }
+            }
+        }
+    </script>
+</body>
+</html>
